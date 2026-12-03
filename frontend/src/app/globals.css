@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1117;
+  --color-panel: #131a23;
+  --color-panel-2: #1a222d;
+  --color-border: #2a313c;
+  --color-fg: #d6dde6;
+  --color-muted: #8b949e;
+  --color-faint: #5b6470;
+  --color-up: #3fb950;
+  --color-down: #f85149;
+  --color-accent: #ecad0a;
+  --color-blue: #209dd7;
+  --color-purple: #753991;
+  --color-purple-hover: #8a46ab;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Price flash: the flash class is applied with no transition, then removed,
+   so the highlight fades out over the base transition. */
+.flash {
+  transition: background-color 600ms ease-out;
+  border-radius: 2px;
+}
+.flash-up {
+  background-color: rgb(63 185 80 / 0.3);
+  transition: none;
+}
+.flash-down {
+  background-color: rgb(248 81 73 / 0.3);
+  transition: none;
+}
+
+/* Thin, dark scrollbars to match the terminal look. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a313c transparent;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }

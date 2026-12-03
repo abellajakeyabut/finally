@@ -106,6 +106,7 @@ app shutdown
 ```
 backend/
 ├── pyproject.toml
+├── market_demo.py          # live terminal demo: uv run market_demo.py
 ├── app/
 │   ├── main.py                 # FastAPI app + lifespan (excerpt in §11)
 │   ├── deps.py                 # get_cache / get_market dependencies
@@ -139,6 +140,7 @@ backend/
 cd backend
 uv add fastapi "uvicorn[standard]" massive python-dotenv
 uv add --dev pytest pytest-asyncio httpx
+uv add --dev rich                  # market_demo.py only
 ```
 
 ```toml
@@ -617,10 +619,9 @@ class SimulatorDataSource(MarketDataSource):
             self.cache.update(ticker, price, timestamp=now)
 ```
 
-Usage outside FastAPI (a quick visual check):
+Usage outside FastAPI (a quick visual check). For the full live demo, with a coloured table, sparklines and scripted watchlist changes, run `uv run market_demo.py` from `backend/` (`--help` lists the options):
 
 ```python
-# scratch: uv run python -m app.market.demo
 import asyncio
 from app.market import PriceCache
 from app.market.simulator import SimulatorDataSource

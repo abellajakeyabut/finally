@@ -15,6 +15,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "httpx",
+    "rich>=15.0.0",
 ]
 
 [build-system]
