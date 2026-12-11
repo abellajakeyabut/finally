@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1117;
+  --color-panel: #161b22;
+  --color-panel-2: #1c2230;
+  --color-border: #30363d;
+  --color-accent: #ecad0a;
+  --color-primary: #209dd7;
+  --color-submit: #753991;
+  --color-up: #3fb950;
+  --color-down: #f85149;
+  --color-muted: #8b949e;
+  --color-text: #e6edf3;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Price flash: flash-up / flash-down is applied for 500ms on each price change.
+   The keyframe animation fades the highlight back out within that window. */
+.price-cell {
+  border-radius: 3px;
+  transition: color 500ms ease-out;
+}
+.price-cell.flash-up {
+  animation: flash-up 500ms ease-out;
+  color: #7ee787;
+}
+.price-cell.flash-down {
+  animation: flash-down 500ms ease-out;
+  color: #ffa198;
+}
+@keyframes flash-up {
+  from {
+    background-color: rgba(63, 185, 80, 0.45);
+  }
+  to {
+    background-color: rgba(63, 185, 80, 0);
+  }
+}
+@keyframes flash-down {
+  from {
+    background-color: rgba(248, 81, 73, 0.45);
+  }
+  to {
+    background-color: rgba(248, 81, 73, 0);
+  }
+}
+
+/* Connection dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+.status-dot[data-status="connected"] {
+  background: var(--color-up);
+  box-shadow: 0 0 8px rgba(63, 185, 80, 0.8);
+}
+.status-dot[data-status="reconnecting"] {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(236, 173, 10, 0.8);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+.status-dot[data-status="disconnected"] {
+  background: var(--color-down);
+  box-shadow: 0 0 8px rgba(248, 81, 73, 0.8);
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Thin dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+/* Chat loading dots */
+.typing span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  animation: typing 1s infinite ease-in-out;
+}
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.recharts-wrapper,
+.recharts-surface {
+  outline: none;
+}

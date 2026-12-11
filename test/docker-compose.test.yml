@@ -1,0 +1,43 @@
+# E2E test stack: the app (mock LLM, throwaway DB) plus a Playwright runner.
+# Run from the repo root:
+#   docker compose -f test/docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from playwright
+#   docker compose -f test/docker-compose.test.yml down -v
+name: finally-e2e
+
+services:
+  # Not named "app": .app is an HSTS-preloaded TLD, so Chromium would force https.
+  finally-app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      LLM_MOCK: "true"
+      MASSIVE_API_KEY: ""
+      OPENROUTER_API_KEY: ""
+    # Fresh, empty database on every run. Port 8000 is NOT published to the host.
+    tmpfs:
+      - /app/db
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health', timeout=3).status == 200 else 1)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    depends_on:
+      finally-app:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://finally-app:8000
+      CI: "true"
+    working_dir: /e2e
+    volumes:
+      - ./:/e2e
+      # Keep the container's Linux node_modules separate from the host's.
+      - /e2e/node_modules
+    ipc: host
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx playwright test"]
